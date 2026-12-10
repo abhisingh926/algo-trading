@@ -1,0 +1,4 @@
+.env
+node_modules/
+backend/data/
+web/.next/
