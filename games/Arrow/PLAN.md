@@ -23,13 +23,21 @@ Steps 1–11 are built and tested. Step 12 (publishing) needs your accounts and 
 | 8 Subscription + shop | Code done (RevenueCat). Needs store products + keys |
 | 9 Rewarded ads | Code done with Google **test** ads. Needs your AdMob ids |
 | 10 Polish | Done: icon, launch colour, English + Hindi. Name still a working title |
-| 11 Testing | 21 backend + 25 app tests |
+| 11 Testing | 33 backend + 43 app tests |
 | 12 Release | Waiting on accounts (Play, Apple, RevenueCat, AdMob), keystore, privacy policy |
 
 Update (2026-12-10, after device testing): boards are now much bigger and denser (up to 34×45,
 shaped outlines, pinch/button zoom), drawn as thin ink lines; a booster bar adds an eraser and a
 spotlight next to the hint, each earnable with a rewarded ad. The size limits below are the
 original plan.
+
+Update (2026-12-10, economy + admin): coins (earned from levels, the daily puzzle, chests and ads;
+spent on hints, spotlights and erasers), a server-side wallet synced with deltas, a daily login
+streak (silver ×4, then gold), chests at levels 5/10 that also give coins, and an admin panel at
+`/admin` (players, dashboard, gifts to one/random/all players, and live game settings). Players are
+still anonymous guests; there is no Google/Apple sign-in yet. Chests are never sold, only earned. Chests always give coins (11 or more) and often a spotlight;
+hints and erasers are rare. The streak row shows only on the day's first open.
+Hint packs in the stores became coin packs: `coins_1000` and `coins_5000`.
 
 Choices made while building: Redis was dropped (not needed yet); hint packs are granted on the
 phone after a successful purchase; Premium = no ads, unlimited hints, +1 heart per level.
@@ -60,7 +68,8 @@ phone after a successful purchase; Premium = no ads, unlimited hints, +1 heart p
 | Vibration | Light tap, strong bump, success pattern on win; on/off switch | |
 | Subscription | Premium: no ads, unlimited hints, extra life per level | Yearly plan, free trial |
 | One-time purchases | Hint packs | |
-| Ads | Rewarded ad: watch to earn a hint or a life (free users) | Interstitials, limited |
+| Ads | Rewarded ad: a booster, or a continue (1, then 2, then 3 ads; then Premium) | Interstitials, limited |
+| Chests | Silver every 5th level (1 booster), gold every 10th (3), first clear only | "Double it with an ad" |
 | Account | Guest (device ID), progress synced to server | Google / Apple sign-in |
 | Settings | Sound, music, vibration, language, restore purchases | Dark theme |
 

@@ -10,7 +10,7 @@ Values marked **TEST** in the code must be replaced before release.
       `ios/Runner/Info.plist` (`CFBundleDisplayName`). Pick something that is clearly your own.
 - [ ] **App id.** Currently `com.abhisingh.arrow_game` (`android/app/build.gradle.kts`, iOS bundle id in Xcode).
       It can't change after the first upload.
-- [ ] **Prices** for Premium weekly / monthly / yearly and the 10- and 50-hint packs.
+- [ ] **Prices** for Premium weekly / monthly / yearly and the 1000- and 5000-coin packs.
 - [ ] **Privacy policy and terms** pages (required by both stores because of ads and purchases).
       Pass their URLs with `--dart-define=PRIVACY_URL=... --dart-define=TERMS_URL=...`.
 
@@ -18,16 +18,16 @@ Values marked **TEST** in the code must be replaced before release.
 
 - [ ] A server with Docker and a MySQL 8 database.
 - [ ] Build and run: `docker build -t arrow-game-api backend/` then run with env vars
-      `DB_HOST DB_PORT DB_NAME DB_USER DB_PASSWORD JWT_SECRET REVENUECAT_WEBHOOK_AUTH` (port 8020).
+      `DB_HOST DB_PORT DB_NAME DB_USER DB_PASSWORD JWT_SECRET ADMIN_PASSWORD REVENUECAT_WEBHOOK_AUTH` (port 8020).
       Migrations run automatically on start.
 - [ ] HTTPS in front of it (e.g. Caddy or nginx), giving you e.g. `https://api.yourgame.com`.
-- [ ] `JWT_SECRET` and `REVENUECAT_WEBHOOK_AUTH`: long random strings (`openssl rand -hex 32`).
+- [ ] `JWT_SECRET` and `REVENUECAT_WEBHOOK_AUTH`: long random strings (`openssl rand -hex 32`). `ADMIN_PASSWORD`: a strong password for the admin panel at `/admin` (serve it over https only).
 
 ## 3. Store products
 
 In **Google Play Console** (and the same ids in **App Store Connect**):
 - [ ] Subscriptions with base plans: weekly, monthly, yearly (e.g. ids `premium_weekly`, `premium_monthly`, `premium_yearly`).
-- [ ] In-app products (consumable): `hints_10`, `hints_50`. These ids are used in `mobile/lib/config.dart`.
+- [ ] In-app products (consumable): `coins_1000`, `coins_5000`. These ids are used in `mobile/lib/config.dart`.
 
 ## 4. RevenueCat (free to start)
 
