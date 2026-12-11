@@ -11,8 +11,10 @@ Values marked **TEST** in the code must be replaced before release.
 - [ ] **App id.** Currently `com.abhisingh.arrow_game` (`android/app/build.gradle.kts`, iOS bundle id in Xcode).
       It can't change after the first upload.
 - [ ] **Prices** for Premium weekly / monthly / yearly and the 1000- and 5000-coin packs.
-- [ ] **Privacy policy and terms** pages (required by both stores because of ads and purchases).
-      Pass their URLs with `--dart-define=PRIVACY_URL=... --dart-define=TERMS_URL=...`.
+- [x] **Privacy policy, terms and account deletion** pages are served by the backend:
+      `/privacy`, `/terms`, `/delete-account` (`backend/src/routes/legal.ts`). The app links to them by default.
+- [ ] Set `SUPPORT_EMAIL` and `DEVELOPER_NAME` (and optionally `APP_NAME`) in the server env so the pages show your contact details.
+      If you rename the game, update the wording in `legal.ts` if needed.
 
 ## 2. Backend in production
 
