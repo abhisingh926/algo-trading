@@ -1,4 +1,4 @@
-# Arrow Game
+# Brain Arrow
 
 An original tap-to-escape arrow puzzle for Android and iPhone: 1000 levels that get harder, a daily
 puzzle, coins and boosters, chests, a daily login reward, sound, vibration, Premium subscription,

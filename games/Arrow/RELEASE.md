@@ -5,9 +5,8 @@ Values marked **TEST** in the code must be replaced before release.
 
 ## 1. Decide
 
-- [ ] **Game name.** "Arrow Game" is a working title. Change it in `mobile/lib/l10n/strings.dart`
-      (`appName`), `android/app/src/main/AndroidManifest.xml` (`android:label`) and
-      `ios/Runner/Info.plist` (`CFBundleDisplayName`). Pick something that is clearly your own.
+- [x] **Game name:** Brain Arrow (app label, iOS display name, in-app title, legal pages, admin panel).
+- [x] **Icon:** `mobile/assets/icon/icon.svg` → regenerate with `dart run flutter_launcher_icons`. Store art in `mobile/assets/icon/store/`.
 - [ ] **App id.** Currently `com.abhisingh.arrow_game` (`android/app/build.gradle.kts`, iOS bundle id in Xcode).
       It can't change after the first upload.
 - [ ] **Prices** for Premium weekly / monthly / yearly and the 1000- and 5000-coin packs.
