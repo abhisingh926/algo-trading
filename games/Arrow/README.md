@@ -97,6 +97,10 @@ sign-in for 60 seconds; a session lasts 12 hours.
 
 ### App
 - `lib/game/`: rules, board drawing (thin ink lines), slide/bump/erase animations, zoom, glows.
+  The board is painted in two layers: arrows at rest sit in a `RepaintBoundary` and are drawn
+  again only when the game state changes (all of one colour as a single path); arrows that move,
+  glow or are pressed are painted in a thin layer on top, redrawn per frame from a notifier
+  without rebuilding widgets. Keep it that way: late levels have 150–200 arrows.
 - Boosters under the board: hint, eraser and spotlight, all in the server wallet. When one runs
   out, tapping it opens a sheet: buy it with coins or watch an ad for one. Premium = unlimited.
 - Out of hearts: continue up to 3 times per attempt. The 1st continue costs 1 rewarded ad, the 2nd
@@ -123,5 +127,13 @@ sign-in for 60 seconds; a session lasts 12 hours.
 | `RC_GOOGLE_KEY` / `RC_APPLE_KEY` | empty | RevenueCat public SDK keys; empty = shop shows "not set up" |
 | `ADMOB_REWARDED_ANDROID` / `_IOS` | Google test units | Rewarded ad unit ids |
 | `PRIVACY_URL` / `TERMS_URL` | example.com | Links in the shop and settings |
+| `DEV_START_LEVEL` | off | Debug/profile only: open this level at launch (e.g. `600`) to try a late board |
 
 Debug builds have a "Simulate Premium" switch in Settings for testing without a store.
+
+### Checking smoothness
+
+`flutter run --profile --dart-define=DEV_START_LEVEL=600 --dart-define=API_URL=https://games.purnimas.in`
+prints a line every two seconds of drawing (`lib/perf.dart`): frames, build and raster times, and
+how many frames missed the display's budget. On a Galaxy S24 at 120 Hz, sliding arrows on level 600
+(31×41, 191 arrows) should show build under 1 ms and only a few frames over budget.

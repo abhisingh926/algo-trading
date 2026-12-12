@@ -39,6 +39,12 @@ still anonymous guests; there is no Google/Apple sign-in yet. Chests are never s
 hints and erasers are rare. The streak row shows only on the day's first open.
 Hint packs in the stores became coin packs: `coins_1000` and `coins_5000`.
 
+Update (2026-12-12, smoothness): the board now paints in two layers (resting arrows cached, moving
+ones on top, no widget rebuild per frame), arrows of one colour are stroked as one path, the slide
+starts fast (160–450 ms) and the bump is shorter, and the pressed arrow lights up on finger-down.
+Measured on the S24 at level 600: UI build per frame 4.4 ms → 0.9 ms, frames over the 120 Hz
+budget 85% → about 10%. `lib/perf.dart` logs frame times in profile builds.
+
 Choices made while building: Redis was dropped (not needed yet); hint packs are granted on the
 phone after a successful purchase; Premium = no ads, unlimited hints, +1 heart per level.
 
