@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Loopless: the app's mascot inside the daily-limit ring. Play Store icon (512 px, square: Play rounds it). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2466"/><stop offset="1" stop-color="#0A1033"/>
+    </linearGradient>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="96" y1="416" x2="416" y2="96">
+      <stop offset="0" stop-color="#6C7BFF"/><stop offset="1" stop-color="#22C3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="156" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="34"/>
+  <path d="M256 100A156 156 0 1 1 100 256" fill="none" stroke="url(#ring)" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="92" fill="#22C3EE"/>
+  <circle cx="228" cy="224" r="26" fill="#FFFFFF" fill-opacity="0.25"/>
+  <circle cx="223" cy="243" r="13.5" fill="#0A1033"/>
+  <circle cx="289" cy="243" r="13.5" fill="#0A1033"/>
+  <circle cx="227.500" cy="238.500" r="4.500" fill="#FFFFFF"/>
+  <circle cx="293.500" cy="238.500" r="4.500" fill="#FFFFFF"/>
+  <path d="M226 290Q256 320 286 290" fill="none" stroke="#0A1033" stroke-width="11" stroke-linecap="round"/>
+</svg>
