@@ -22,8 +22,10 @@ The app has five tabs and a Profile screen:
 - **Progress** — reels per hour (Daily) or per day (Weekly), time spent, top apps, streak.
 - **Profile** — account, home-screen widget, daily limit, counter size, counter face (when it turns sad and cries), apps counted, banking pause.
 
-The first time the app is opened, three short steps explain it, let you pick a daily limit
-and turn the counter on.
+The first time the app is opened, a first-run flow runs once: a welcome, a few questions,
+what the answers add up to per week and year, a daily limit (which also switches on the
+"lock at my limit" block), and turning the counter on. The answers are
+kept on the phone.
 
 Everything is free. Counting, blocks and the widget work without an account. Signing in
 saves the daily counts and your settings (daily limit, blocks, counter look, apps counted)
