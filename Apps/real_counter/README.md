@@ -27,9 +27,10 @@ what the answers add up to per week and year, a daily limit (which also switches
 "lock at my limit" block), and turning the counter on. The answers are
 kept on the phone.
 
-Everything is free. Counting, blocks and the widget work without an account. Signing in
+Everything is free; the app shows one small ad banner on the Battle and Progress tabs
+(Google AdMob, test ids until your own are set: see mobile/lib/ads/ads.dart). Counting, blocks and the widget work without an account. Signing in
 saves the daily counts and your settings (daily limit, blocks, counter look, apps counted)
 to the backend: for the website, for Battle, and so that signing in on a new phone or after
 a reinstall brings the settings and up to 90 days of history back.
 
-What to do next: [PLAN.md](PLAN.md).
+What to do next: [PLAN.md](PLAN.md). Publishing on Google Play: [RELEASE.md](RELEASE.md).

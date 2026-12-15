@@ -94,6 +94,19 @@ Next:
 - The name: Loopless is free on Google Play, but "LoopLess: Reduce Screen Time" exists on the iPhone App Store. Publish as "Loopless Day" and check trademarks before spending on branding.
   Search Play itself and the trademark register before publishing. Close in sound to Roku.
 
+## Ads (added 15 Dec 2026)
+
+One 320x50 AdMob banner above the tab bar on Battle and Progress (`lib/ads/ads.dart`).
+It runs on Google's test ids. Before publishing:
+- Create the app in AdMob; put the app id in `android/gradle.properties`
+  (`admobAppId=ca-app-pub-…~…`) and build with `--dart-define=AD_BANNER_ID=ca-app-pub-…/…`.
+- In AdMob → Privacy & messaging, create the European consent message (the app already
+  asks for it at start).
+- Play Console: tick "Contains ads"; Data safety: advertising id and device identifiers,
+  shared with Google for advertising. Say the same in the privacy policy.
+- Never put an ad on the lock screen, the floating counter or the widget (Play's
+  disruptive-ads policy), and no "watch an ad to unlock reels".
+
 ## 5. Quality
 
 - 35 automated app tests (every screen at two phone sizes, three data states), 12 Kotlin
